@@ -1,0 +1,459 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080808;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* INTRODUCCIÓN */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    background: #050505;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    animation: lightsOn 2.5s ease forwards;
+}
+
+.intro h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #ff3155;
+    text-shadow: 0 0 25px #ff1744;
+}
+
+.intro p {
+    color: #ddd;
+    margin-top: 15px;
+}
+
+.intro-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition: 1s ease;
+}
+
+@keyframes lightsOn {
+    0% {
+        opacity: 0;
+        background: #000;
+    }
+    50% {
+        opacity: 1;
+        background: #190008;
+    }
+    100% {
+        opacity: 1;
+        background: #080808;
+    }
+}
+
+/* FONDO */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #b00035;
+    filter: blur(180px);
+    opacity: 0.18;
+    top: -150px;
+    left: -150px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #ff003c;
+    filter: blur(190px);
+    opacity: 0.12;
+    bottom: -150px;
+    right: -150px;
+    z-index: -1;
+}
+
+/* CORAZONES FLOTANTES */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ff3155;
+    opacity: 0;
+    animation: floatHeart linear forwards;
+    text-shadow: 0 0 12px #ff1744;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CONTENEDOR */
+
+.container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.small-text {
+    color: #ff627e;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    color: #ff3155;
+    font-size: clamp(65px, 12vw, 105px);
+    text-shadow: 0 0 25px #ff1744;
+}
+
+.hero h2 {
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 400;
+}
+
+.subtitle {
+    color: #bdbdbd;
+    max-width: 500px;
+    line-height: 1.8;
+    margin: 25px auto;
+    font-size: 14px;
+}
+
+/* BOTONES */
+
+button {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    padding: 15px 30px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff1744, #590015, #090909);
+    box-shadow: 0 0 20px rgba(255, 23, 68, 0.3);
+    transition: 0.4s;
+    margin-top: 20px;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px #ff1744;
+}
+
+/* CONTADOR */
+
+.counter-section,
+.letter-section,
+.gift-section {
+    text-align: center;
+    padding: 80px 0;
+    animation: appear 1s ease;
+}
+
+.heart-icon {
+    font-size: 70px;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 0 20px #ff1744);
+    margin-bottom: 20px;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+.counter-section h2,
+.gift-section h2 {
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.counter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 650px;
+    margin: 35px auto;
+}
+
+.counter-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 49, 85, 0.35);
+    border-radius: 18px;
+    padding: 22px 10px;
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.counter-card span {
+    display: block;
+    color: #ff4265;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.counter-card small {
+    color: #ccc;
+    font-size: 12px;
+}
+
+/* CARTA */
+
+.letter-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 40px 30px;
+    text-align: left;
+    border: 1px solid rgba(255, 49, 85, 0.35);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(255, 0, 60, 0.1);
+}
+
+.letter-card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #ff4265;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.letter-decoration {
+    display: block;
+    text-align: center;
+    font-size: 30px;
+    color: #ff3155;
+    margin-bottom: 15px;
+}
+
+.letter-card p {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.letter-card .special-message {
+    color: #ff6b85;
+    font-weight: 600;
+    text-align: center;
+}
+
+.signature {
+    text-align: right;
+    color: #ff7890 !important;
+}
+
+/* REGALO */
+
+.gift-section p {
+    color: #ccc;
+    margin-top: 15px;
+}
+
+.gift-box {
+    position: relative;
+    width: 130px;
+    height: 110px;
+    margin: 70px auto 35px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    width: 130px;
+    height: 85px;
+    background: linear-gradient(135deg, #ff3155, #850020);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    box-shadow: 0 0 30px rgba(255, 0, 60, 0.4);
+}
+
+.gift-lid {
+    position: absolute;
+    top: 0;
+    left: -8px;
+    width: 146px;
+    height: 30px;
+    background: #ff4265;
+    border-radius: 8px;
+    z-index: 2;
+    transition: 0.5s;
+}
+
+.gift-ribbon {
+    position: absolute;
+    width: 20px;
+    height: 85px;
+    background: #ffd1da;
+    left: 55px;
+    bottom: 0;
+    z-index: 1;
+}
+
+.gift-box:hover {
+    transform: scale(1.08);
+}
+
+.gift-box.opened .gift-lid {
+    transform: translateY(-65px) rotate(-15deg);
+}
+
+.gift-message {
+    max-width: 500px;
+    margin: 35px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #ff3155;
+    border-radius: 20px;
+    animation: appear 1s ease;
+}
+
+.gift-message h2 {
+    color: #ff4265;
+    margin-bottom: 15px;
+}
+
+.gift-message p {
+    color: white;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+.gift-message span {
+    display: block;
+    margin-top: 20px;
+    color: #ff7890;
+}
+
+/* GENERAL */
+
+.hidden {
+    display: none;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 35px 10px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* TELÉFONOS */
+
+@media (max-width: 600px) {
+    .intro h1 {
+        font-size: 43px;
+    }
+
+    .counter-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .counter-card {
+        padding: 18px 8px;
+    }
+
+    .counter-card span {
+        font-size: 25px;
+    }
+
+    .letter-card {
+        padding: 30px 20px;
+    }
+
+    .letter-card p {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
